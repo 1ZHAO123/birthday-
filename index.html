@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>爸爸生日快乐</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: #fceef5;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* 科技感小机器人 */
+        .robot {
+            position: absolute;
+            left: 15%;
+            bottom: 40%;
+            width: 80px;
+            height: 100px;
+            z-index: 5;
+            animation: robot-bounce 3s infinite alternate;
+        }
+        @keyframes robot-bounce {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-10px); }
+        }
+        .robot-head {
+            width: 40px;
+            height: 30px;
+            background: #2d3748;
+            border-radius: 8px 8px 5px 5px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .robot-eye {
+            width: 8px;
+            height: 8px;
+            background: #38b2ac;
+            border-radius: 50%;
+            position: absolute;
+            top: 10px;
+            box-shadow: 0 0 8px #38b2ac;
+        }
+        .robot-eye.left { left: 10px; }
+        .robot-eye.right { right: 10px; }
+        .robot-body {
+            width: 50px;
+            height: 40px;
+            background: #4a5568;
+            border-radius: 5px;
+            margin: 5px auto 0;
+            position: relative;
+        }
+        .robot-arm {
+            width: 15px;
+            height: 30px;
+            background: #2d3748;
+            position: absolute;
+            top: 5px;
+            border-radius: 3px;
+        }
+        .robot-arm.left { left: -15px; transform: rotate(-10deg); }
+        .robot-arm.right { right: -15px; transform: rotate(10deg); }
+        .robot-leg {
+            width: 12px;
+            height: 25px;
+            background: #2d3748;
+            display: inline-block;
+            margin: 3px 5px 0;
+            border-radius: 0 0 5px 5px;
+        }
+        .robot-legs {
+            text-align: center;
+        }
+        .robot-sign {
+            position: absolute;
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-5deg);
+            width: 70px;
+            height: 30px;
+            background: #fff;
+            border: 2px solid #38b2ac;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .robot-sign-text {
+            color: #2d3748;
+            font-size: 8px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        /* 蛋糕样式 */
+        .cake {
+            position: relative;
+            width: 220px;
+            height: 180px;
+            margin-bottom: 40px;
+            transform: rotateX(10deg);
+        }
+        .cake-bottom {
+            width: 220px;
+            height: 60px;
+            background: #d4886a;
+            border-radius: 15px 15px 0 0;
+            position: absolute;
+            bottom: 0;
+            box-shadow: inset 0 -5px 0 #b36b4d;
+        }
+        .cake-middle {
+            width: 190px;
+            height: 50px;
+            background: #a8709d;
+            border-radius: 15px 15px 0 0;
+            position: absolute;
+            bottom: 50px;
+            left: 15px;
+            box-shadow: inset 0 -5px 0 #8d5a82;
+        }
+        .cake-top {
+            width: 160px;
+            height: 45px;
+            background: #6a9d73;
+            border-radius: 15px 15px 0 0;
+            position: absolute;
+            bottom: 90px;
+            left: 30px;
+            box-shadow: inset 0 -5px 0 #56845f;
+        }
+        .cream {
+            position: absolute;
+            background: #f8e8d5;
+            border-radius: 50%;
+        }
+        .cream1 { width: 25px; height: 25px; bottom: 130px; left: 40px; }
+        .cream2 { width: 30px; height: 30px; bottom: 135px; left: 80px; }
+        .cream3 { width: 25px; height: 25px; bottom: 130px; left: 120px; }
+        .cream4 { width: 20px; height: 20px; bottom: 125px; left: 160px; }
+        .cream5 { width: 25px; height: 25px; bottom: 80px; left: 30px; }
+        .cream6 { width: 25px; height: 25px; bottom: 85px; left: 100px; }
+        .cream7 { width: 25px; height: 25px; bottom: 80px; left: 170px; }
+
+        /* 蜡烛 */
+        .candle {
+            width: 12px;
+            height: 50px;
+            background: #ff4d6d;
+            position: absolute;
+            bottom: 160px;
+            left: 104px;
+            border-radius: 3px;
+        }
+        .candle-wick {
+            width: 2px;
+            height: 6px;
+            background: #333;
+            position: absolute;
+            top: -6px;
+            left: 5px;
+        }
+        .flame {
+            width: 10px;
+            height: 15px;
+            background: #ffd166;
+            border-radius: 50% 50% 20% 20%;
+            position: absolute;
+            top: -15px;
+            left: 1px;
+            box-shadow: 0 0 10px #ffd166, 0 0 20px rgba(255, 209, 102, 0.5);
+            animation: flicker 1s infinite alternate;
+        }
+        @keyframes flicker {
+            0% { transform: scale(0.9) rotate(-2deg); }
+            100% { transform: scale(1.1) rotate(2deg); }
+        }
+
+        /* 提示文字 */
+        .prompt {
+            color: #5a4b40;
+            font-family: "Arial", sans-serif;
+            font-size: 18px;
+            text-align: center;
+            z-index: 10;
+        }
+        .prompt small {
+            font-size: 14px;
+            color: #887668;
+            display: block;
+            margin-top: 5px;
+        }
+
+        /* 黑屏效果 */
+        .blackout {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s;
+            z-index: 100;
+        }
+        .blackout.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        /* 滚动字幕 */
+        .scroll-text {
+            position: fixed;
+            top: 50%;
+            right: -100%;
+            transform: translateY(-50%);
+            color: #fff;
+            font-family: "Arial", sans-serif;
+            font-size: 24px;
+            white-space: nowrap;
+            z-index: 200;
+            opacity: 0;
+            padding: 10px 20px;
+        }
+        .scroll-text.active {
+            opacity: 1;
+            animation: scroll-left 6s linear forwards;
+        }
+        @keyframes scroll-left {
+            0% { right: -100%; }
+            100% { right: 100%; }
+        }
+
+        /* 烟花效果 */
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            z-index: 300;
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- 科技感小机器人 -->
+    <div class="robot">
+        <div class="robot-head">
+            <div class="robot-eye left"></div>
+            <div class="robot-eye right"></div>
+        </div>
+        <div class="robot-body">
+            <div class="robot-arm left"></div>
+            <div class="robot-arm right"></div>
+            <div class="robot-sign">
+                <div class="robot-sign-text">Happy Birthday To You</div>
+            </div>
+        </div>
+        <div class="robot-legs">
+            <div class="robot-leg"></div>
+            <div class="robot-leg"></div>
+        </div>
+    </div>
+
+    <!-- 蛋糕容器 -->
+    <div class="cake">
+        <div class="cake-bottom"></div>
+        <div class="cake-middle"></div>
+        <div class="cake-top"></div>
+        <div class="cream cream1"></div>
+        <div class="cream cream2"></div>
+        <div class="cream cream3"></div>
+        <div class="cream cream4"></div>
+        <div class="cream cream5"></div>
+        <div class="cream cream6"></div>
+        <div class="cream cream7"></div>
+        <div class="candle">
+            <div class="candle-wick"></div>
+            <div class="flame"></div>
+        </div>
+    </div>
+
+    <!-- 提示文字 -->
+    <div class="prompt">
+        请吹蜡烛<br>
+        <small>（点击屏幕）</small>
+    </div>
+
+    <!-- 黑屏覆盖层 -->
+    <div class="blackout" id="blackout"></div>
+
+    <!-- 滚动字幕 -->
+    <div class="scroll-text" id="scrollText">
+        祝老爸生日快乐！生日快乐！天天开心！生日快乐！
+    </div>
+
+    <script>
+        // 创建单个小烟花粒子
+        function createSmallFirework(x, y) {
+            const colors = ['#ff4d6d', '#ffd166', '#38b2ac', '#805ad5', '#ed64a6', '#48bb78', '#f6ad55'];
+            const container = document.body;
+            const particle = document.createElement('div');
+            particle.className = 'firework';
+            particle.style.left = `${x}px`;
+            particle.style.top = `${y}px`;
+            particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            container.appendChild(particle);
+
+            // 单个粒子扩散动画
+            const angle = Math.random() * Math.PI * 2;
+            const distance = 10 + Math.random() * 30;
+            const vx = Math.cos(angle) * distance;
+            const vy = Math.sin(angle) * distance;
+
+            particle.animate([
+                { transform: 'translate(0, 0)', opacity: '1' },
+                { transform: `translate(${vx}px, ${vy}px)`, opacity: '0' }
+            ], { 
+                duration: 600 + Math.random() * 400,
+                easing: 'cubic-bezier(0.1, 0.8, 0.2, 1)'
+            });
+
+            setTimeout(() => container.removeChild(particle), 1000);
+        }
+
+        // 创建大烟花
+        function createBigFirework(x, y, particleCount = 200) {
+            const colors = ['#ff4d6d', '#ffd166', '#38b2ac', '#805ad5', '#ed64a6', '#48bb78', '#f6ad55'];
+            const container = document.body;
+
+            for (let j = 0; j < particleCount; j++) {
+                const particle = document.createElement('div');
+                particle.className = 'firework';
+                particle.style.left = `${x}px`;
+                particle.style.top = `${y}px`;
+                particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                container.appendChild(particle);
+
+                const angle = Math.random() * Math.PI * 2;
+                const distance = 50 + Math.random() * 150;
+                const vx = Math.cos(angle) * distance;
+                const vy = Math.sin(angle) * distance;
+
+                particle.animate([
+                    { transform: 'translate(0, 0)', opacity: '1' },
+                    { transform: `translate(${vx}px, ${vy}px)`, opacity: '0' }
+                ], { 
+                    duration: 2000 + Math.random() * 1000,
+                    easing: 'cubic-bezier(0.1, 0.8, 0.2, 1)'
+                });
+
+                setTimeout(() => container.removeChild(particle), 3000);
+            }
+        }
+
+        document.addEventListener('click', function() {
+            const blackout = document.getElementById('blackout');
+            const scrollText = document.getElementById('scrollText');
+            
+            blackout.classList.add('active');
+            document.querySelector('.cake').style.opacity = '0';
+            document.querySelector('.prompt').style.opacity = '0';
+            document.querySelector('.robot').style.opacity = '0';
+            
+            setTimeout(() => {
+                scrollText.classList.add('active');
+                
+                // 文字滚动结束后
+                setTimeout(() => {
+                    const centerX = window.innerWidth / 2;
+                    const centerY = window.innerHeight / 2;
+                    // 先依次绽放10个单个小烟花粒子（间隔0.2秒）
+                    for (let i = 0; i < 10; i++) {
+                        setTimeout(() => {
+                            // 随机分布在屏幕各处
+                            const x = Math.random() * window.innerWidth;
+                            const y = Math.random() * window.innerHeight * 0.8;
+                            createSmallFirework(x, y);
+                        }, i * 200);
+                    }
+
+                    // 小烟花粒子结束后开始绽放多次大烟花
+                    const fireworkCount = Math.floor(Math.random() * 2) + 2; // 2-3次
+                    let delay = 10 * 200 + 500; // 初始延迟（小烟花结束后）
+                    
+                    for (let i = 0; i < fireworkCount; i++) {
+                        // 每次烟花逐渐减弱（粒子数量减少）
+                        const particleCount = 200 - (i * 50);
+                        setTimeout(() => {
+                            createBigFirework(centerX, centerY, particleCount);
+                        }, delay);
+                        // 烟花间隔时间（逐渐延长，营造缓慢结束感）
+                        delay += 2000 + (i * 500);
+                    }
+                }, 6000);
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
